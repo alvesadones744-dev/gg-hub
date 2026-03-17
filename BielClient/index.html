@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GG_ Hub | Oficial</title>
+    <style>
+        :root {
+            --preto: #08080a;
+            --azul-neon: #00d2ff;
+            --azul-deep: #0051ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --borda: rgba(0, 210, 255, 0.2);
+            --fonte: 'Poppins', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--preto);
+            color: white;
+            font-family: var(--fonte);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #001a33 0%, #08080a 100%);
+            z-index: -2;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER COM LOGO E COGUMELO */
+        header {
+            padding: 25px 0; /* Diminuí um pouco o padding para centralizar com o cogumelo */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--borda);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0; z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Espaço entre o cogumelo e o texto */
+        }
+
+        /* O Cogumelo Neon */
+        .logo-icon {
+            width: 45px; /* Tamanho proporcional ao texto */
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.5)); /* Brilho neon azul sutil */
+        }
+
+        .logo-text { font-size: 26px; font-weight: bold; letter-spacing: 3px; color: white; }
+        .logo-text span { color: var(--azul-neon); }
+
+        /* HERO (INÍCIO) */
+        .hero {
+            padding: 150px 0;
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+            gap: 80px;
+        }
+
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 4.5rem; line-height: 1.2; margin-bottom: 30px; }
+        .hero-text p { font-size: 1.3rem; color: #aaa; margin-bottom: 40px; }
+
+        .hero-img { flex: 1; text-align: center; }
+        .hero-img img { 
+            width: 100%; max-width: 450px; 
+            filter: drop-shadow(0 0 30px rgba(0, 210, 255, 0.3));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* SEÇÃO DE INFOS */
+        .info-section { padding: 120px 0; background: rgba(0,0,0,0.4); margin: 50px 0; }
+        .grid-infos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid var(--borda);
+            transition: 0.4s;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--azul-neon); background: rgba(0, 210, 255, 0.1); }
+        .card h3 { color: var(--azul-neon); margin-bottom: 20px; font-size: 1.7rem; }
+
+        /* TRAINING HUB */
+        .training-banner {
+            margin: 150px 0;
+            background: linear-gradient(90deg, var(--azul-deep), var(--azul-neon));
+            padding: 80px 40px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .training-banner h2 { font-size: 3rem; margin-bottom: 25px; color: #fff; }
+        .training-banner p { margin-bottom: 40px; font-size: 1.2rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        /* BOTÕES */
+        .btn {
+            display: inline-block;
+            padding: 20px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .btn-blue { background: var(--azul-neon); color: var(--preto); box-shadow: 0 10px 25px rgba(0, 210, 255, 0.4); }
+        .btn-blue:hover { transform: scale(1.1); background: #fff; }
+
+        .btn-outline { border: 2px solid white; color: white; margin-left: 20px; }
+        .btn-outline:hover { background: white; color: black; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-35px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding: 100px 0; }
+            .hero-text h1 { font-size: 3rem; }
+            .btn-outline { margin-left: 0; margin-top: 20px; }
+            .logo-container { justify-content: center; width: 100%; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="cogumelo.png" alt="GG_ Logo" class="logo-icon">
+                <div class="logo-text">GG_ <span>HUB</span></div>
+            </div>
+            <nav>
+                <a href="#training" style="color: white; text-decoration: none; font-size: 14px; font-weight: bold; letter-spacing: 1px;">TRAINING HUB</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h1>O Clan <br><span style="color: var(--azul-neon);">Mais Temido</span></h1>
+                <p>Domine o campo de batalha com a <strong>GG_ Clan</strong>. Recrutamento seletivo, comunidade ativa e os melhores jogadores de PvP do cenário.</p>
+                <a href="https://discord.gg/TWgfsuZF8R" class="btn btn-blue">Entrar no Clan</a>
+                <a href="#infos" class="btn btn-outline">Saber Mais</a>
+            </div>
+            <div class="hero-img">
+                <img src="skin.png" alt="Sua Skin">
+            </div>
+        </section>
+
+        <section id="infos" class="info-section">
+            <h2 style="text-align: center; font-size: 3rem; margin-bottom: 20px;">Por que a <span style="color: var(--azul-neon);">GG_</span>?</h2>
+            <div class="grid-infos">
+                <div class="card">
+                    <h3>PVP de Elite</h3>
+                    <p>Treinamentos diários focados em mecânicas avançadas de combate, combos e movimentação rápida.</p>
+                </div>
+                <div class="card">
+                    <h3>Comunidade GG_</h3>
+                    <p>Um grupo unido onde o respeito, a lealdade e a estratégia vêm sempre em primeiro lugar.</p>
+                </div>
+                <div class="card">
+                    <h3>Vagas Abertas</h3>
+                    <p>Fique atento ao nosso Discord! Divulgamos datas de testes e recrutamento direto para o clan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="training" class="training-banner">
+            <h2>Quer chegar no próximo nível?</h2>
+            <p>A <strong>GG_ Training Hub</strong> é a escola definitiva para quem quer ser uma lenda no PvP. Aprenda com os melhores, domine estratégias e melhore seu mindset.</p>
+            <a href="https://discord.gg/vuKAmQrv" class="btn" style="background: white; color: var(--azul-deep);">Acessar Escola de PvP</a>
+        </section>
+
+        <footer style="text-align: center; padding: 80px 0; color: #555; border-top: 1px solid #1a1a1a;">
+            &copy; 2026 GG_ Clan - O Clan Mais Temido. Todos os direitos reservados.
+        </footer>
+    </div>
+
+</body>
+</html>
